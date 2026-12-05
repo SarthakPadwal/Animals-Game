@@ -20,7 +20,7 @@
         ? { duration: 0.5 }
         : { duration: 2.1, repeat: Infinity, ease: 'easeInOut' }
       }
-        class="relative mx-auto w-52 h-52 sm:w-60 sm:h-60 cursor-pointer select-none flex items-center justify-center"
+        class="relative mx-auto w-44 h-44 sm:w-56 sm:h-56 cursor-pointer select-none flex items-center justify-center"
       >
         <!-- Soft glowing aura behind gift -->
         <div
@@ -116,7 +116,7 @@
 
     if (quizDone) {
       return html`
-        <div class="relative min-h-screen overflow-hidden bg-gradient-to-b from-pink-100 via-rose-50 to-pink-200/80 pt-24 pb-16 px-4 flex items-center justify-center">
+        <div class="relative min-h-[100dvh] overflow-hidden bg-gradient-to-b from-pink-100 via-rose-50 to-pink-200/80 pt-20 sm:pt-24 pb-12 sm:pb-16 px-3.5 sm:px-4 flex items-center justify-center">
           <!-- Pink Celebration Overlay Wash when Gift Opens -->
           <${AnimatePresence}>
             ${giftOpening &&
@@ -191,7 +191,7 @@
     const progressPct = ((currentIdx + 1) / total) * 100;
 
     return html`
-      <div class="relative min-h-screen overflow-hidden bg-gradient-to-b from-pink-100 via-rose-50 to-pink-200/75 pt-24 pb-16 px-4 flex flex-col items-center justify-center">
+      <div class="relative min-h-[100dvh] overflow-hidden bg-gradient-to-b from-pink-100 via-rose-50 to-pink-200/75 pt-20 sm:pt-24 pb-12 sm:pb-16 px-3.5 sm:px-4 flex flex-col items-center justify-center">
         <!-- Flying Birds across Quiz Sky -->
         <${motion.div}
           class="pointer-events-none absolute top-24 left-0 z-0 opacity-85"

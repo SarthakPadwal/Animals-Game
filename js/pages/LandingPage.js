@@ -21,7 +21,7 @@
     }));
 
     return html`
-      <div class="relative min-h-screen overflow-hidden bg-gradient-to-b from-pink-100 via-rose-50 to-pink-200/70 pt-24 pb-24 px-4 sm:px-8">
+      <div class="relative min-h-[100dvh] overflow-hidden bg-gradient-to-b from-pink-100 via-rose-50 to-pink-200/70 pt-20 sm:pt-24 pb-20 sm:pb-24 px-3.5 sm:px-8">
         <!-- Soft Baby-Pink & Peach Glows -->
         <div class="pointer-events-none absolute -top-24 right-10 w-80 h-80 rounded-full bg-pink-200/60 blur-3xl"></div>
         <div class="pointer-events-none absolute top-32 -left-20 w-72 h-72 rounded-full bg-rose-200/50 blur-3xl"></div>
@@ -128,19 +128,19 @@
               <span>🌸</span> Blossom Meadow Sanctuary
             </span>
 
-            <h1 class="font-display text-4xl sm:text-6xl font-bold text-rose-950 tracking-tight leading-[1.12] mb-5">
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-rose-950 tracking-tight leading-[1.14] mb-4 sm:mb-5">
               Welcome to the Enchanted
               <span class="block text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500">
                 Blossom Meadow
               </span>
             </h1>
 
-            <p class="max-w-2xl mx-auto text-base sm:text-lg text-rose-900/80 leading-relaxed mb-9">
+            <p class="max-w-2xl mx-auto text-sm sm:text-lg text-rose-900/80 leading-relaxed mb-7 sm:mb-9 px-1">
               Meet the sweet woodland friends, answer 5 quick and playful questions,
               and see what special reward awaits you at the end of the trail.
             </p>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-10 sm:mb-14">
               <${motion.button}
                 whileHover=${{ scale: 1.06, y: -2 }}
                 whileTap=${{ scale: 0.96 }}
@@ -148,7 +148,7 @@
         window.SoundFX.pop();
         onStart();
       }}
-                class="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 text-white font-semibold text-lg shadow-lg shadow-pink-500/25 hover:shadow-xl hover:shadow-pink-500/35 transition-shadow cursor-pointer flex items-center gap-2.5"
+                class="w-full sm:w-auto justify-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 text-white font-semibold text-base sm:text-lg shadow-lg shadow-pink-500/25 hover:shadow-xl hover:shadow-pink-500/35 transition-shadow cursor-pointer flex items-center gap-2.5"
               >
                 <span>Begin the Woodland Quiz</span>
                 <span class="text-xl">→</span>
@@ -160,7 +160,7 @@
           </${motion.div}>
 
           <!-- Interactive Woodland Animals Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-4">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-2 sm:mt-4">
             ${meadowCritters.map((critter, idx) => {
         const isOpen = activeCritter === critter.id;
         return html`

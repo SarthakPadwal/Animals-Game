@@ -26,11 +26,11 @@
     };
 
     return html`
-      <div class="min-h-screen relative bg-pink-50">
+      <div class="min-h-[100dvh] relative bg-pink-50 overflow-x-hidden">
         <!-- Floating Top Navigation Pill (Soft Baby-Pink Theme) -->
-        <header class="fixed top-4 left-0 right-0 z-50 px-4 flex justify-center pointer-events-none">
+        <header class="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-4 flex justify-center pointer-events-none">
           <nav
-            class="pointer-events-auto flex items-center gap-1 sm:gap-2 px-3 py-2 rounded-full shadow-lg border bg-white/85 border-pink-200 text-rose-950 backdrop-blur-md"
+            class="pointer-events-auto max-w-[calc(100vw-1.5rem)] flex items-center gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full shadow-lg border bg-white/85 border-pink-200 text-rose-950 backdrop-blur-md"
           >
             ${PAGES.map((p) => {
       const active = currentPage === p.id;

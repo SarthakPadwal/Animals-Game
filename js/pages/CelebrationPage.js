@@ -59,14 +59,14 @@
                   whileHover=${{ scale: 1.03, y: -4 }}
                   whileTap=${{ scale: 0.98 }}
                   onClick=${handleOpen}
-                  class="max-w-md mx-auto cursor-pointer rounded-3xl p-8 sm:p-10 text-center bg-gradient-to-br from-pink-400 via-rose-400 to-pink-500 text-white shadow-2xl border-4 border-white/80 relative overflow-hidden"
+                  class="max-w-md mx-auto cursor-pointer rounded-3xl p-6 sm:p-10 text-center bg-gradient-to-br from-pink-400 via-rose-400 to-pink-500 text-white shadow-2xl border-4 border-white/80 relative overflow-hidden"
                 >
                   <!-- Flowers with leaves on closed card corners -->
-                  <div class="pointer-events-none absolute -bottom-2 left-2 opacity-90">
-                    <${FlowerWithLeaves} petalColor="#fce7f3" centerColor="#fde047" leafColor="#86efac" size=${54} />
+                  <div class="pointer-events-none absolute -bottom-2 left-1 sm:left-2 opacity-85 scale-75 sm:scale-100">
+                    <${FlowerWithLeaves} petalColor="#fce7f3" centerColor="#fde047" leafColor="#86efac" size=${50} />
                   </div>
-                  <div class="pointer-events-none absolute -bottom-2 right-2 opacity-90">
-                    <${FlowerWithLeaves} petalColor="#fce7f3" centerColor="#fde047" leafColor="#86efac" size=${54} flip=${true} />
+                  <div class="pointer-events-none absolute -bottom-2 right-1 sm:right-2 opacity-85 scale-75 sm:scale-100">
+                    <${FlowerWithLeaves} petalColor="#fce7f3" centerColor="#fde047" leafColor="#86efac" size=${50} flip=${true} />
                   </div>
 
                   <!-- Shimmering sparkles -->
@@ -118,7 +118,7 @@
                       animate=${{ scale: 1, rotate: -1.5, opacity: 1 }}
                       whileHover=${{ scale: 1.03, rotate: 0 }}
                       transition=${{ delay: 0.25, duration: 0.55, type: 'spring' }}
-                      class="bg-white p-3 pb-4 rounded-2xl shadow-xl border border-pink-200/80 max-w-[260px] w-full mb-3"
+                      class="bg-white p-2.5 sm:p-3 pb-3.5 sm:pb-4 rounded-2xl shadow-xl border border-pink-200/80 max-w-[210px] sm:max-w-[260px] w-full mb-2 sm:mb-3 relative z-10"
                     >
                       ${!imgError
             ? html`
@@ -279,7 +279,7 @@
     }));
 
     return html`
-      <div class="relative min-h-screen overflow-hidden bg-gradient-to-b from-pink-100 via-rose-50 to-pink-200 pt-24 pb-20 px-4 text-rose-950">
+      <div class="relative min-h-[100dvh] overflow-hidden bg-gradient-to-b from-pink-100 via-rose-50 to-pink-200 pt-20 sm:pt-24 pb-16 sm:pb-20 px-3.5 sm:px-4 text-rose-950">
         <!-- Soft Pastel Glows -->
         <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-pink-300/35 blur-3xl"></div>
         <div class="pointer-events-none absolute bottom-10 right-1/4 w-96 h-96 rounded-full bg-amber-200/40 blur-3xl"></div>
@@ -373,7 +373,7 @@
               <span>🎁</span> Surprise Unwrapped!
             </span>
 
-            <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 mb-3">
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 mb-3">
               ${birthdayReveal.headline}
             </h1>
             <p class="text-rose-800/85 text-sm sm:text-base max-w-xl mx-auto font-medium">
