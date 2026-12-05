@@ -10,7 +10,7 @@ window.SoundFX = (function () {
       if (AudioCtx) ctx = new AudioCtx();
     }
     if (ctx && ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
+      ctx.resume().catch(() => { });
     }
     return ctx;
   }
@@ -56,7 +56,7 @@ window.SoundFX = (function () {
       playTone(330, 0.18, 'sine', 0.03, 0.05);
     },
     celebrate() {
-      // Uplifting major arpeggio
+      // Uplifting major arpeggio for celebration
       const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
       notes.forEach((n, i) => playTone(n, 0.35, 'triangle', 0.08, i * 0.09));
     }

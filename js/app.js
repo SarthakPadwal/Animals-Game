@@ -5,7 +5,7 @@
 
   const PAGES = [
     { id: 'landing', label: 'Meadow', icon: '🌸' },
-    { id: 'quiz', label: 'Quiz', icon: '🐾' },
+    { id: 'quiz', label: 'Quiz', icon: '🌺' },
     { id: 'celebration', label: 'Surprise', icon: '🎁' }
   ];
 

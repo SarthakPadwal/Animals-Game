@@ -95,6 +95,8 @@ window.APP_DATA = {
     name: 'Rutuja',
     headline: 'Happy Birthday, Rutuja!',
     subheadline: 'Wishing you the brightest, happiest day ever',
+    memoryPhoto: 'assets/photo.jpg',
+    memoryNote: 'One of the memorable photos 💖',
     message:
       'May your year ahead be filled with endless smiles, cozy moments, exciting adventures, and everything that makes your heart happiest. Thank you for being such an amazing friend—have the most wonderful birthday!',
     signOff: 'Warmest birthday wishes & lots of love ✨'

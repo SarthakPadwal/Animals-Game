@@ -2,7 +2,7 @@
   const { useState } = React;
   const html = window.htm.bind(React.createElement);
   const { motion, AnimatePresence } = window.Motion;
-  const { FlyingBird, FlutterButterfly, CritterIllustration } = window.SVGArt;
+  const { FlyingBird, FlutterButterfly, BloomingFlower, CritterIllustration } = window.SVGArt;
   const { meadowCritters } = window.APP_DATA;
 
   function LandingPage({ onStart }) {
@@ -82,6 +82,23 @@
         >
           <${FlyingBird} color="#fbbf24" belly="#fef3c7" size=${44} flip=${true} wingSpeed=${0.4} />
         </${motion.div}>
+
+        <${motion.div}
+          class="pointer-events-none absolute bottom-32 left-0 z-10 hidden sm:block"
+          initial=${{ x: '-12vw', y: 0 }}
+          animate=${{ x: '112vw', y: [0, -26, 12, -16] }}
+          transition=${{ duration: 15, repeat: Infinity, ease: 'linear', delay: 1.5 }}
+        >
+          <${FlyingBird} color="#fb7185" belly="#ffe4e6" size=${42} wingSpeed=${0.38} />
+        </${motion.div}>
+
+        <!-- Blooming Meadow Flowers -->
+        <div class="pointer-events-none absolute bottom-12 left-[5%] z-10">
+          <${BloomingFlower} petalColor="#f472b6" centerColor="#fde047" size=${52} />
+        </div>
+        <div class="pointer-events-none absolute bottom-14 right-[6%] z-10">
+          <${BloomingFlower} petalColor="#fb7185" centerColor="#fef08a" size=${48} />
+        </div>
 
         <!-- Fluttering Pastel Butterflies -->
         <${motion.div}

@@ -368,9 +368,79 @@
     `;
   }
 
+  // Animated Blooming Flower SVG
+  function BloomingFlower({ petalColor = '#f472b6', centerColor = '#fbbf24', size = 48 }) {
+    return html`
+      <svg width=${size} height=${size} viewBox="0 0 64 64" fill="none" style=${{ overflow: 'visible' }}>
+        <${motion.g}
+          animate=${{ rotate: [0, 8, -8, 0], scale: [1, 1.06, 1] }}
+          transition=${{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+          style=${{ transformOrigin: '32px 32px' }}
+        >
+          <ellipse cx="32" cy="14" rx="8" ry="12" fill=${petalColor} opacity="0.92" />
+          <ellipse cx="32" cy="50" rx="8" ry="12" fill=${petalColor} opacity="0.92" />
+          <ellipse cx="14" cy="32" rx="12" ry="8" fill=${petalColor} opacity="0.92" />
+          <ellipse cx="50" cy="32" rx="12" ry="8" fill=${petalColor} opacity="0.92" />
+          <ellipse cx="19" cy="19" rx="8" ry="11" transform="rotate(-45 19 19)" fill=${petalColor} opacity="0.82" />
+          <ellipse cx="45" cy="19" rx="8" ry="11" transform="rotate(45 45 19)" fill=${petalColor} opacity="0.82" />
+          <ellipse cx="19" cy="45" rx="8" ry="11" transform="rotate(45 19 45)" fill=${petalColor} opacity="0.82" />
+          <ellipse cx="45" cy="45" rx="8" ry="11" transform="rotate(-45 45 45)" fill=${petalColor} opacity="0.82" />
+          <circle cx="32" cy="32" r="8.5" fill=${centerColor} />
+          <circle cx="30" cy="30" r="2.2" fill="#ffffff" opacity="0.7" />
+        </${motion.g}>
+      </svg>
+    `;
+  }
+
+  // Animated Complete Flower with Stem & Leaves SVG
+  function FlowerWithLeaves({ petalColor = '#f472b6', centerColor = '#fde047', leafColor = '#4ade80', size = 64, flip = false }) {
+    return html`
+      <svg
+        width=${size}
+        height=${size * 1.25}
+        viewBox="0 0 80 100"
+        fill="none"
+        style=${{ transform: flip ? 'scaleX(-1)' : 'none', overflow: 'visible' }}
+      >
+        <${motion.g}
+          animate=${{ rotate: [-3, 3, -3] }}
+          transition=${{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+          style=${{ transformOrigin: '40px 95px' }}
+        >
+          <!-- Stem -->
+          <path d="M40 94 Q38 66 40 36" stroke="#22c55e" strokeWidth="4" strokeLinecap="round" />
+
+          <!-- Left Leaf with vein -->
+          <path d="M39 74 C22 72, 12 60, 18 52 C28 52, 36 62, 39 74 Z" fill=${leafColor} />
+          <path d="M38 72 Q26 63 20 55" stroke="#16a34a" strokeWidth="1.4" strokeLinecap="round" />
+
+          <!-- Right Leaf with vein -->
+          <path d="M40 62 C56 58, 66 46, 60 38 C50 40, 43 50, 40 62 Z" fill=${leafColor} />
+          <path d="M41 60 Q52 51 58 41" stroke="#16a34a" strokeWidth="1.4" strokeLinecap="round" />
+
+          <!-- Flower Petals -->
+          <g transform="translate(8, 2)">
+            <ellipse cx="32" cy="14" rx="7.5" ry="11.5" fill=${petalColor} opacity="0.95" />
+            <ellipse cx="32" cy="48" rx="7.5" ry="11.5" fill=${petalColor} opacity="0.95" />
+            <ellipse cx="15" cy="31" rx="11.5" ry="7.5" fill=${petalColor} opacity="0.95" />
+            <ellipse cx="49" cy="31" rx="11.5" ry="7.5" fill=${petalColor} opacity="0.95" />
+            <ellipse cx="20" cy="19" rx="7.5" ry="10.5" transform="rotate(-45 20 19)" fill=${petalColor} opacity="0.85" />
+            <ellipse cx="44" cy="19" rx="7.5" ry="10.5" transform="rotate(45 44 19)" fill=${petalColor} opacity="0.85" />
+            <ellipse cx="20" cy="43" rx="7.5" ry="10.5" transform="rotate(45 20 43)" fill=${petalColor} opacity="0.85" />
+            <ellipse cx="44" cy="43" rx="7.5" ry="10.5" transform="rotate(-45 44 43)" fill=${petalColor} opacity="0.85" />
+            <circle cx="32" cy="31" r="8" fill=${centerColor} />
+            <circle cx="30" cy="29" r="2" fill="#ffffff" opacity="0.75" />
+          </g>
+        </${motion.g}>
+      </svg>
+    `;
+  }
+
   window.SVGArt = {
     FlyingBird,
     FlutterButterfly,
+    BloomingFlower,
+    FlowerWithLeaves,
     CuteFox,
     WiseOwl,
     HoppingBunny,

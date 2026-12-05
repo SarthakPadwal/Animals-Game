@@ -2,7 +2,7 @@
   const { useState } = React;
   const html = window.htm.bind(React.createElement);
   const { motion, AnimatePresence } = window.Motion;
-  const { FlutterButterfly } = window.SVGArt;
+  const { FlutterButterfly, FlyingBird, BloomingFlower } = window.SVGArt;
   const { quizQuestions } = window.APP_DATA;
 
   // Big Animated Gift Box SVG with interactive lid opening
@@ -192,6 +192,31 @@
 
     return html`
       <div class="relative min-h-screen overflow-hidden bg-gradient-to-b from-pink-100 via-rose-50 to-pink-200/75 pt-24 pb-16 px-4 flex flex-col items-center justify-center">
+        <!-- Flying Birds across Quiz Sky -->
+        <${motion.div}
+          class="pointer-events-none absolute top-24 left-0 z-0 opacity-85"
+          animate=${{ x: ['-12vw', '112vw'], y: [0, -20, 12, -8] }}
+          transition=${{ duration: 16, repeat: Infinity, ease: 'linear' }}
+        >
+          <${FlyingBird} color="#f472b6" belly="#fce7f3" size=${46} wingSpeed=${0.4} />
+        </${motion.div}>
+
+        <${motion.div}
+          class="pointer-events-none absolute bottom-24 right-0 z-0 opacity-85"
+          animate=${{ x: ['12vw', '-112vw'], y: [0, 18, -14, 6] }}
+          transition=${{ duration: 18, repeat: Infinity, ease: 'linear', delay: 2 }}
+        >
+          <${FlyingBird} color="#fbbf24" belly="#fef3c7" size=${42} flip=${true} wingSpeed=${0.38} />
+        </${motion.div}>
+
+        <!-- Blooming Corner Flowers -->
+        <div class="pointer-events-none absolute bottom-8 left-[6%] z-0 hidden sm:block">
+          <${BloomingFlower} petalColor="#f472b6" centerColor="#fde047" size=${46} />
+        </div>
+        <div class="pointer-events-none absolute top-24 right-[7%] z-0 hidden sm:block">
+          <${BloomingFlower} petalColor="#fb7185" centerColor="#fef08a" size=${42} />
+        </div>
+
         <!-- Ambient Butterflies -->
         <${motion.div}
           class="pointer-events-none absolute top-28 left-[10%] opacity-80 hidden sm:block"

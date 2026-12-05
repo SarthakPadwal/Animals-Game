@@ -101,6 +101,11 @@
   animation: twinkleSparkle 2.8s ease-in-out infinite;
 }
 
+.flower-bloom {
+  transform-origin: center center;
+  animation: swayGentle 5s ease-in-out infinite;
+}
+
 /* Soft Baby Pink Frosted Glass */
 .glass-card {
   background: rgba(255, 248, 251, 0.82);

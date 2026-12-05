@@ -2,7 +2,7 @@
   const { useState, useEffect } = React;
   const html = window.htm.bind(React.createElement);
   const { motion, AnimatePresence } = window.Motion;
-  const { BirthdayCake, CuteFox, WiseOwl, HoppingBunny, GentleDeer, FlutterButterfly } = window.SVGArt;
+  const { BirthdayCake, CuteFox, WiseOwl, HoppingBunny, GentleDeer, FlutterButterfly, FlyingBird, BloomingFlower, FlowerWithLeaves } = window.SVGArt;
   const { birthdayReveal } = window.APP_DATA;
 
   function fireConfettiBurst() {
@@ -31,9 +31,10 @@
     }, 280);
   }
 
-  // Animated 3D-style Opening Greeting Card: Left Page = Cute Art, Right Page = Message & Wishes
+  // Animated 3D-style Opening Greeting Card: Left Page = Memorable Photo & Note, Right Page = Message & Wishes
   function AnimatedGreetingCard({ onOpenComplete }) {
     const [isOpen, setIsOpen] = useState(false);
+    const [imgError, setImgError] = useState(false);
 
     const handleOpen = () => {
       if (isOpen) return;
@@ -47,7 +48,7 @@
       <div class="w-full max-w-3xl mx-auto" style=${{ perspective: '1400px' }}>
         <${AnimatePresence} mode="wait">
           ${!isOpen
-            ? html`
+        ? html`
                 <!-- Closed Greeting Card Cover (Tap to Open) -->
                 <${motion.div}
                   key="closed-card"
@@ -60,6 +61,14 @@
                   onClick=${handleOpen}
                   class="max-w-md mx-auto cursor-pointer rounded-3xl p-8 sm:p-10 text-center bg-gradient-to-br from-pink-400 via-rose-400 to-pink-500 text-white shadow-2xl border-4 border-white/80 relative overflow-hidden"
                 >
+                  <!-- Flowers with leaves on closed card corners -->
+                  <div class="pointer-events-none absolute -bottom-2 left-2 opacity-90">
+                    <${FlowerWithLeaves} petalColor="#fce7f3" centerColor="#fde047" leafColor="#86efac" size=${54} />
+                  </div>
+                  <div class="pointer-events-none absolute -bottom-2 right-2 opacity-90">
+                    <${FlowerWithLeaves} petalColor="#fce7f3" centerColor="#fde047" leafColor="#86efac" size=${54} flip=${true} />
+                  </div>
+
                   <!-- Shimmering sparkles -->
                   <${motion.div}
                     animate=${{ rotate: [0, 12, -12, 0], scale: [1, 1.15, 1] }}
@@ -81,7 +90,7 @@
                   </${motion.span}>
                 </${motion.div}>
               `
-            : html`
+        : html`
                 <!-- Open 2-Page Greeting Card: Left = Cute Animals & Art | Right = Message & Wishes -->
                 <${motion.div}
                   key="open-card"
@@ -90,47 +99,66 @@
                   transition=${{ duration: 0.7, type: 'spring', stiffness: 110 }}
                   class="grid grid-cols-1 md:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl border-2 border-pink-200 bg-white/95 backdrop-blur-md"
                 >
-                  <!-- Left Inside Page (Animated Cover Swing + Cute Animals) -->
+                  <!-- Left Inside Page (Memorable Photo + Note + Flowers with Leaves) -->
                   <${motion.div}
                     initial=${{ rotateY: 75, opacity: 0 }}
                     animate=${{ rotateY: 0, opacity: 1 }}
                     transition=${{ duration: 0.75, type: 'spring', stiffness: 100 }}
                     style=${{ transformOrigin: 'right center' }}
-                    class="bg-gradient-to-br from-pink-100 via-rose-50 to-pink-200/80 p-6 sm:p-8 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-pink-200 relative"
+                    class="bg-gradient-to-br from-pink-100 via-rose-50 to-pink-200/80 p-6 sm:p-8 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-pink-200 relative overflow-hidden"
                   >
+                    <div class="pointer-events-none absolute bottom-1 left-2 opacity-90">
+                      <${FlowerWithLeaves} petalColor="#f472b6" centerColor="#fde047" leafColor="#4ade80" size=${56} />
+                    </div>
+                    <div class="pointer-events-none absolute bottom-1 right-2 opacity-90">
+                      <${FlowerWithLeaves} petalColor="#fb7185" centerColor="#fef08a" leafColor="#4ade80" size=${52} flip=${true} />
+                    </div>
                     <${motion.div}
-                      animate=${{ y: [0, -8, 0] }}
-                      transition=${{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-                      class="flex items-center justify-center gap-2 mb-3"
+                      initial=${{ scale: 0.88, rotate: -3, opacity: 0 }}
+                      animate=${{ scale: 1, rotate: -1.5, opacity: 1 }}
+                      whileHover=${{ scale: 1.03, rotate: 0 }}
+                      transition=${{ delay: 0.25, duration: 0.55, type: 'spring' }}
+                      class="bg-white p-3 pb-4 rounded-2xl shadow-xl border border-pink-200/80 max-w-[260px] w-full mb-3"
                     >
-                      <${CuteFox} size=${86} />
-                      <${HoppingBunny} size=${86} />
-                    </${motion.div}>
+                      ${!imgError
+            ? html`
+                            <div class="overflow-hidden rounded-xl aspect-[4/5] bg-pink-50">
+                              <img
+                                src=${birthdayReveal.memoryPhoto}
+                                alt="Memorable photo with ${birthdayReveal.name}"
+                                onError=${() => setImgError(true)}
+                                class="w-full h-full object-cover"
+                              />
+                            </div>
+                          `
+            : html`
+                            <div class="rounded-xl aspect-[4/5] bg-gradient-to-br from-pink-100 to-rose-100 flex flex-col items-center justify-center p-4 text-rose-700">
+                              <div class="flex items-center gap-1 mb-2">
+                                <${CuteFox} size=${68} />
+                                <${HoppingBunny} size=${68} />
+                              </div>
+                              <p class="text-xs font-semibold">
+                                Set your photo filename in <code class="bg-white/80 px-1 rounded">js/data.js</code>
+                              </p>
+                            </div>
+                          `}
 
-                    <${motion.div}
-                      initial=${{ scale: 0.8, opacity: 0 }}
-                      animate=${{ scale: 1, opacity: 1 }}
-                      transition=${{ delay: 0.3, duration: 0.5 }}
-                    >
-                      <div class="inline-block px-4 py-1 rounded-full bg-white/90 text-rose-600 text-xs font-bold shadow-sm mb-2">
-                        🌸 Happy Birthday! 🌸
-                      </div>
-                      <h3 class="font-display text-2xl sm:text-3xl font-bold text-rose-900">
-                        ${birthdayReveal.name}
-                      </h3>
-                      <p class="text-xs text-rose-700/80 mt-1">
-                        Surrounded by all your woodland friends 💖
+                      <p class="font-display italic text-rose-800 text-sm sm:text-base font-semibold mt-3">
+                        ${birthdayReveal.memoryNote}
                       </p>
                     </${motion.div}>
                   </${motion.div}>
 
-                  <!-- Right Inside Page (Message & Wishes) -->
+                  <!-- Right Inside Page (Message & Wishes + Flowers with Leaves) -->
                   <${motion.div}
                     initial=${{ opacity: 0, x: 24 }}
                     animate=${{ opacity: 1, x: 0 }}
                     transition=${{ delay: 0.25, duration: 0.6 }}
-                    class="p-6 sm:p-8 flex flex-col justify-between text-left bg-gradient-to-br from-white to-pink-50/70"
+                    class="p-6 sm:p-8 flex flex-col justify-between text-left bg-gradient-to-br from-white to-pink-50/70 relative overflow-hidden"
                   >
+                    <div class="pointer-events-none absolute -bottom-2 right-2 opacity-85">
+                      <${FlowerWithLeaves} petalColor="#f472b6" centerColor="#fde047" leafColor="#4ade80" size=${52} flip=${true} />
+                    </div>
                     <div>
                       <div class="flex items-center justify-between mb-3">
                         <span class="px-3 py-1 rounded-full bg-pink-100 text-rose-700 text-xs font-bold">
@@ -256,7 +284,7 @@
         <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-pink-300/35 blur-3xl"></div>
         <div class="pointer-events-none absolute bottom-10 right-1/4 w-96 h-96 rounded-full bg-amber-200/40 blur-3xl"></div>
 
-        <!-- Falling Petals & Sparkles -->
+        <!-- Falling Petals, Flowers & Sparkles -->
         ${floatingPetals.map((p) => html`
           <${motion.div}
             key=${p.id}
@@ -269,6 +297,53 @@
             ${p.icon}
           </${motion.div}>
         `)}
+
+        <!-- Flying Birds Moving Everywhere Across the Celebration Sky -->
+        <${motion.div}
+          class="pointer-events-none absolute top-20 left-0 z-10"
+          animate=${{ x: ['-12vw', '112vw'], y: [0, -28, 16, -12] }}
+          transition=${{ duration: 14, repeat: Infinity, ease: 'linear' }}
+        >
+          <${FlyingBird} color="#f472b6" belly="#fce7f3" size=${50} wingSpeed=${0.38} />
+        </${motion.div}>
+
+        <${motion.div}
+          class="pointer-events-none absolute top-44 right-0 z-10"
+          animate=${{ x: ['12vw', '-112vw'], y: [0, 22, -18, 10] }}
+          transition=${{ duration: 16, repeat: Infinity, ease: 'linear', delay: 2 }}
+        >
+          <${FlyingBird} color="#fbbf24" belly="#fef3c7" size=${46} flip=${true} wingSpeed=${0.36} />
+        </${motion.div}>
+
+        <${motion.div}
+          class="pointer-events-none absolute bottom-36 left-0 z-10 hidden sm:block"
+          animate=${{ x: ['-15vw', '115vw'], y: [10, -24, 14, -8] }}
+          transition=${{ duration: 18, repeat: Infinity, ease: 'linear', delay: 4 }}
+        >
+          <${FlyingBird} color="#fb7185" belly="#ffe4e6" size=${42} wingSpeed=${0.4} />
+        </${motion.div}>
+
+        <${motion.div}
+          class="pointer-events-none absolute bottom-20 right-0 z-10 hidden sm:block"
+          animate=${{ x: ['15vw', '-115vw'], y: [-10, 20, -12, 6] }}
+          transition=${{ duration: 19, repeat: Infinity, ease: 'linear', delay: 1 }}
+        >
+          <${FlyingBird} color="#ec4899" belly="#fce7f3" size=${40} flip=${true} wingSpeed=${0.35} />
+        </${motion.div}>
+
+        <!-- Blooming Flowers Around the End Page -->
+        <div class="pointer-events-none absolute top-24 left-[3%] z-10 hidden sm:block">
+          <${BloomingFlower} petalColor="#f472b6" centerColor="#fde047" size=${54} />
+        </div>
+        <div class="pointer-events-none absolute top-28 right-[3%] z-10 hidden sm:block">
+          <${BloomingFlower} petalColor="#fb7185" centerColor="#fef08a" size=${50} />
+        </div>
+        <div class="pointer-events-none absolute bottom-8 left-[5%] z-10">
+          <${BloomingFlower} petalColor="#ec4899" centerColor="#fde047" size=${56} />
+        </div>
+        <div class="pointer-events-none absolute bottom-10 right-[5%] z-10">
+          <${BloomingFlower} petalColor="#f472b6" centerColor="#fef08a" size=${52} />
+        </div>
 
         <!-- Fluttering Butterflies -->
         <${motion.div}
@@ -303,10 +378,10 @@
             </h1>
             <p class="text-rose-800/85 text-sm sm:text-base max-w-xl mx-auto font-medium">
               ${!candlesBlown
-                ? 'Step 1: Tap each candle flame (or click the button) to blow out the candles!'
-                : !isCut
-                  ? 'Step 2: Now cut the birthday cake!'
-                  : 'Step 3: Open your birthday greeting card below! 💌'}
+        ? 'Step 1: Tap each candle flame (or click the button) to blow out the candles!'
+        : !isCut
+          ? 'Step 2: Now cut the birthday cake!'
+          : 'Step 3: Open your birthday greeting card below! 💌'}
             </p>
           </${motion.div}>
 
@@ -354,7 +429,7 @@
 
                 <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
                   ${!candlesBlown &&
-                  html`
+      html`
                     <${motion.button}
                       whileHover=${{ scale: 1.05 }}
                       whileTap=${{ scale: 0.96 }}
@@ -366,7 +441,7 @@
                   `}
 
                   ${candlesBlown && !isCut &&
-                  html`
+      html`
                     <${motion.button}
                       initial=${{ scale: 0.85, opacity: 0 }}
                       animate=${{ scale: 1, opacity: 1 }}
@@ -381,14 +456,14 @@
                   `}
 
                   ${isCut &&
-                  html`
+      html`
                     <${motion.button}
                       whileHover=${{ scale: 1.04 }}
                       whileTap=${{ scale: 0.96 }}
                       onClick=${() => {
-                        window.SoundFX.celebrate();
-                        fireConfettiBurst();
-                      }}
+          window.SoundFX.celebrate();
+          fireConfettiBurst();
+        }}
                       class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-sm shadow-lg cursor-pointer"
                     >
                       🎉 More Confetti!
@@ -433,7 +508,7 @@
           <!-- Animated Opening Greeting Card (Left Page = Cute Art, Right Page = Message & Wishes) -->
           <${AnimatePresence}>
             ${showCard &&
-            html`
+      html`
               <${motion.div}
                 initial=${{ opacity: 0, y: 30 }}
                 animate=${{ opacity: 1, y: 0 }}
