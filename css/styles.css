@@ -1,0 +1,119 @@
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom subtle animations for nature elements & candle flames */
+@keyframes floatSlow {
+
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+
+  50% {
+    transform: translateY(-10px) translateX(6px);
+  }
+}
+
+@keyframes swayGentle {
+
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes flameFlicker {
+
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+
+  25% {
+    transform: scaleY(1.08) scaleX(0.94) rotate(2deg);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scaleY(0.94) scaleX(1.05) rotate(-2deg);
+    opacity: 0.9;
+  }
+
+  75% {
+    transform: scaleY(1.05) scaleX(0.96) rotate(1deg);
+    opacity: 1;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-28px) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleSparkle {
+
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-sway {
+  transform-origin: bottom center;
+  animation: swayGentle 4.5s ease-in-out infinite;
+}
+
+.candle-flame {
+  transform-origin: bottom center;
+  animation: flameFlicker 0.9s ease-in-out infinite;
+}
+
+.smoke-wisp {
+  animation: smokeRise 1.4s ease-out forwards;
+}
+
+.twinkle-star {
+  animation: twinkleSparkle 2.8s ease-in-out infinite;
+}
+
+/* Soft Baby Pink Frosted Glass */
+.glass-card {
+  background: rgba(255, 248, 251, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(251, 207, 232, 0.75);
+  box-shadow: 0 20px 50px -15px rgba(219, 39, 119, 0.14);
+}
+
+.glass-pink {
+  background: rgba(255, 245, 249, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 114, 182, 0.32);
+  box-shadow: 0 22px 55px -15px rgba(236, 72, 153, 0.18);
+}
